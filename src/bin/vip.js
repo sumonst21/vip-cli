@@ -49,7 +49,8 @@ const runCmd = async function () {
 			'validate',
 			'Scan a Node.js codebase for issues that could prevent building or deploying.'
 		)
-		.command( 'wp', 'Execute a WP-CLI command against an environment.' );
+		.command( 'wp', 'Execute a WP-CLI command against an environment.' )
+		.command( 'internal', 'Internal commands used by VIP automation tools.' );
 
 	cmd.argv( process.argv );
 };
