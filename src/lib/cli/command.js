@@ -37,7 +37,7 @@ let _opts = {};
 let alreadyConfirmedDebugAttachment = false;
 
 // eslint-disable-next-line complexity
-args.argv = async function ( argv, cb ) {
+args.argv = async function ( argv, cb, config = {} ) {
 	if ( process.execArgv.includes( '--inspect' ) && ! alreadyConfirmedDebugAttachment ) {
 		await prompt( {
 			type: 'confirm',
@@ -47,6 +47,8 @@ args.argv = async function ( argv, cb ) {
 		alreadyConfirmedDebugAttachment = true;
 	}
 	const parsedAlias = parseEnvAliasFromArgv( argv );
+
+	this.config = { ...this.config, ...config };
 
 	// A usage option allows us to override the default usage text, which isn't
 	// accurate for subcommands. By default, it will display something like (note
